@@ -1221,9 +1221,9 @@
           <div>
             <label for="chatModelSelect" class="field-label">Chat Model</label>
             <select id="chatModelSelect" class="field-select">
-              <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+              <option value="​​gemini-3.8-flash">​gemini-3.8-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
               <option value="custom">Custom model ID...</option>
             </select>
             <input id="customChatModelInput" type="text" class="field-input hidden" style="margin-top:8px;padding:8px 12px;font-size:12px;" placeholder="e.g. gpt-4o-mini" />
@@ -1327,7 +1327,7 @@
         encryptedVault: null,
         proxyUrl: DEFAULT_PUBLIC_PROXY_URL,
         baseUrl: 'https://api.openai.com/v1',
-        chatModel: 'gemini-2.5-flash',
+        chatModel: 'gemini-4-hydrogen',
         customChatModel: '',
         imageModel: 'gemini-3.1-flash-image',
         customImageModel: '',
@@ -1563,7 +1563,7 @@
       // ---------- Models & Status UI ----------
       function getEffectiveChatModel() {
         if (state.settings.chatModel === 'custom' && state.settings.customChatModel.trim()) return state.settings.customChatModel.trim();
-        return state.settings.chatModel === 'custom' ? 'gemini-2.5-flash' : state.settings.chatModel;
+        return state.settings.chatModel === 'custom' ? 'gemini-4-hydrogen' : state.settings.chatModel;
       }
       function getEffectiveImageModel() {
         if (state.settings.imageModel === 'custom' && state.settings.customImageModel.trim()) return state.settings.customImageModel.trim();
@@ -2833,7 +2833,7 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
     const body = await request.json();
-    const model = encodeURIComponent(body.model || 'gemini-2.5-flash');
+    const model = encodeURIComponent(body.model || 'gemini-4-hydrogen');
     delete body.model;
     const upstream = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
@@ -2876,7 +2876,7 @@ export default {
         el.unlockPasswordInput.value = '';
         el.proxyUrlInput.value = state.settings.proxyUrl || '';
         el.customBaseUrlInput.value = state.settings.baseUrl || 'https://api.openai.com/v1';
-        el.chatModelSelect.value = state.settings.chatModel || 'gemini-2.5-flash';
+        el.chatModelSelect.value = state.settings.chatModel || 'gemini-4-hydrogen';
         el.customChatModelInput.value = state.settings.customChatModel || '';
         el.imageModelSelect.value = state.settings.imageModel || 'gemini-3.1-flash-image';
         el.customImageModelInput.value = state.settings.customImageModel || '';
